@@ -1,0 +1,134 @@
+/* Офіційні кольори Google */
+:root {
+    --google-blue: #4285F4;
+    --google-red: #EA4335;
+    --google-yellow: #FBBC05;
+    --google-green: #34A853;
+    --google-grey: #5f6368;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: var(--google-blue); /* Синій фон сторінки як у Mozilla-прикладі */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Контейнер-картка */
+.google-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 1px solid #dadce0;
+}
+
+/* Заголовок та логотип */
+.google-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.main-logo {
+    width: 160px;
+    margin-bottom: 15px;
+}
+
+.user-greeting {
+    color: #202124;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Контентна частина */
+.mission-statement {
+    font-size: 16px;
+    color: var(--google-grey);
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.product-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.product-list li {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    color: white;
+}
+
+/* Кольорові класи для списку */
+.blue-item   { background-color: var(--google-blue); }
+.red-item    { background-color: var(--google-red); }
+.yellow-item { background-color: var(--google-yellow); color: #000; }
+.green-item  { background-color: var(--google-green); }
+
+.description-text {
+    font-size: 14px;
+    color: #3c4043;
+    line-height: 1.6;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.footer-link-box {
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.google-link {
+    color: var(--google-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.google-link:hover {
+    text-decoration: underline;
+}
+
+/* Кнопка внизу */
+.google-footer {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.action-button {
+    background-color: var(--bg-light);
+    color: #3c4043;
+    border: 1px solid #dadce0;
+    padding: 10px 24px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-button:hover {
+    background-color: #f1f3f4;
+    border-color: #bdc1c6;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Адаптивність */
+@media (max-width: 480px) {
+    .google-card { padding: 25px; width: 90%; }
+    .product-list { flex-direction: column; align-items: center; }
+}

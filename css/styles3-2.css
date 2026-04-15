@@ -1,0 +1,137 @@
+/* Базові стилі */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f9f9f9;
+}
+
+/* --- Стилі для сітки (Website Development Process) --- */
+.process-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.main-title {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Дві колонки */
+    gap: 0; /* Прибираємо проміжок, щоб зробити рамки як на фото */
+    border: 1px solid #e2e8f0;
+}
+
+.process-card {
+    padding: 40px;
+    border: 1px solid #fbdada; /* Рожева тонка рамка як на оригіналі */
+    background: white;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: 2px solid #e74c3c; /* Червоне коло з фото */
+    border-radius: 50%;
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.3rem;
+}
+
+.process-card ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.process-card ul li {
+    position: relative;
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.process-card ul li::before {
+    content: "•";
+    color: #fbdada; /* Рожева точка */
+    font-weight: bold;
+    position: absolute;
+    left: -15px;
+}
+
+/* --- Стилі для стікерів (Samples) --- */
+.samples-section {
+    background-color: #555555; /* Темно-сірий фон з фото */
+    padding: 80px 20px;
+}
+
+.samples-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.sticky-note {
+    background-color: #fdf2ab; /* Жовтий колір паперу */
+    width: 300px;
+    padding: 40px 25px;
+    position: relative;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Чорний тримач зверху */
+.clip {
+    width: 40px;
+    height: 12px;
+    background-color: #333;
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+.sticky-note h2 {
+    font-family: 'Times New Roman', serif;
+    color: #9c924d;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+}
+
+.sticky-note p {
+    color: #444;
+    line-height: 1.5;
+    font-size: 1.05rem;
+    text-align: left;
+}
+
+/* Адаптивність для мобільних */
+@media (max-width: 768px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+}
