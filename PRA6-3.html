@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота №10: Тест для початкових класів</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            background-color: #ffeaa7; /* Яскравий дитячий фон */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            
+        }
+
+        h2 {
+            color: #000000;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 22px;
+            color: #000000;
+            
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .options-container {
+            text-align: left;
+            margin-left: 20%;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.5);
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        /* Кнопка для перевірки відповідно до завдання */
+        .submit-btn {
+            background-color: #00b894;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 184, 148, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #55efc4;
+            transform: scale(1.05);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.95);
+        }
+
+        #feedback {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .correct {
+            color: #00b894;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        .incorrect {
+            color: #d63031;
+        }
+
+        
+
+        
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <h2>Перевір свої знання! 🌟</h2>
+    
+    <div class="question">Хто бігає найшвидше? 🐾</div>
+
+    <div class="options-container">
+        <label class="option-item">
+            <input type="radio" name="animal" value="wrong1"> 🐌 Равлик
+        </label>
+        <label class="option-item">
+            <input type="radio" name="animal" value="correct"> 🐆 Гепард
+        </label>
+        <label class="option-item">
+            <input type="radio" name="animal" value="wrong2"> 🐢 Черепаха
+        </label>
+    </div>
+
+    <button class="submit-btn" onclick="checkAnswer()">Перевірити! 👍</button>
+
+    <div id="feedback"></div>
+
+</div>
+
+<script>
+    function checkAnswer() {
+        // Знаходимо вибрану радіокнопку із групи 'animal'
+        const selectedOption = document.querySelector('input[name="animal"]:checked');
+        const feedback = document.getElementById('feedback');
+
+        // Перевірка, чи дитина взагалі обрала якийсь варіант
+        if (!selectedOption) {
+            feedback.className = "incorrect";
+            feedback.innerHTML = "Потрібно спочатку обрати тваринку! 🤔";
+            return;
+        }
+
+        // Перевіряємо значення обраного елемента
+        if (selectedOption.value === "correct") {
+            feedback.className = "correct";
+            feedback.innerHTML = "🎉 Правильно! Гепард — найшвидший бігун на Землі! 🏆";
+        } else {
+            feedback.className = "incorrect";
+            feedback.innerHTML = "❌ Ой, спробуй ще раз! Ця тваринка рухається дуууже повільно. 🐢🐌";
+        }
+    }
+</script>
+
+</body>
+</html>

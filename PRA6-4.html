@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація нового користувача</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .reg-form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        fieldset {
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #3498db;
+            padding: 0 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .submit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Стилі для повідомлень про помилку або успіх */
+        #message-box {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="reg-form-container">
+    <h2>Створення облікового запису</h2>
+    
+    <div id="message-box"></div>
+
+    <form id="registrationForm" onsubmit="return validateForm(event)">
+        
+        <fieldset>
+            <legend>Реєстраційні дані</legend>
+            
+            <div class="form-group">
+                <label for="email">Електронна пошта (Email): *</label>
+                <input type="email" id="email" required placeholder="example@mail.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль: *</label>
+                <input type="password" id="password" required placeholder="Мінімум 6 символів">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Підтвердіть пароль: *</label>
+                <input type="password" id="confirmPassword" required placeholder="Повторіть пароль">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Персональні дані</legend>
+            
+            <div class="form-group">
+                <label for="firstName">Ім'я: *</label>
+                <input type="text" id="firstName" required placeholder="Ваше ім'я">
+            </div>
+            
+            <div class="form-group">
+                <label for="lastName">Прізвище: *</label>
+                <input type="text" id="lastName" required placeholder="Ваше прізвище">
+            </div>
+            
+            <div class="form-group">
+                <label for="birthDate">Дата народження:</label>
+                <input type="date" id="birthDate">
+            </div>
+            
+            <div class="form-group">
+                <label>Стать:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="Чоловіча" checked> Чоловіча</label>
+                    <label><input type="radio" name="gender" value="Жіноча"> Жіноча</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">Зареєструватися</button>
+    </form>
+
+    
+</div>
+
+<script>
+    function validateForm(event) {
+        // Зупиняємо стандартне перезавантаження сторінки при відправці форми
+        event.preventDefault(); 
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const gender = document.querySelector('input[name="gender"]:checked').value;
+        
+        const msgBox = document.getElementById('message-box');
+        msgBox.style.display = "block";
+
+        // 1. Перевірка довжини пароля
+        if (password.length < 6) {
+            msgBox.className = "error";
+            msgBox.innerHTML = "❌ Пароль має бути не менше 6 символів!";
+            return false;
+        }
+
+        // 2. Перевірка збігу паролів
+        if (password !== confirmPassword) {
+            msgBox.className = "error";
+            msgBox.innerHTML = "❌ Введені паролі не збігаються!";
+            return false;
+        }
+
+        // Якщо все добре — виводимо успіх та зібрані дані
+        msgBox.className = "success";
+        msgBox.innerHTML = `🎉 Реєстрація успішна!<br>Вітаємо, ${firstName} ${lastName}!`;
+        
+        // Очищаємо поля форми після успішної реєстрації
+        document.getElementById('registrationForm').reset();
+        
+        return true;
+    }
+</script>
+
+</body>
+</html>

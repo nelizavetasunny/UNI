@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Самостійне завдання №2 (Варіант 11)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        /* Контейнер для кнопок */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        /* Стильні кнопки */
+        .author-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
+        }
+
+        .author-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(41, 128, 185, 0.3);
+        }
+
+        .author-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Блок для виведення цитати */
+        #quote-box {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-left: 5px solid #2ecc71;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #34495e;
+            font-style: italic;
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Крилата мудрість про Україну та мову</h2>
+
+    <!-- Кнопки з авторами (варіант 11-15) -->
+    <div class="button-container">
+        <button class="author-btn" data-quote="В своїй хаті своя й правда, І сила, і воля.">Т. Шевченко (11)</button>
+        <button class="author-btn" data-quote="Вітчизна — ось і альфа, і омега!">Д. Павличко (12)</button>
+        <button class="author-btn" data-quote="Нації вмирають не від інфаркту. Спочатку їм відбирає мову.">Л. Костенко (13)</button>
+        <button class="author-btn" data-quote="Нема на світі України, немає другого Дніпра">Т. Шевченко (14)</button>
+        <button class="author-btn" data-quote="Ще не вмерла України і слава, і воля.">П. Чубинський (15)</button>
+    </div>
+
+    <!-- Поле, куди виводиться результат -->
+    <div id="quote-box">Натисніть на кнопку автора, щоб побачити його вислів...</div>
+
+    <script>
+        // Знаходимо блок, куди будемо виводити текст
+        const quoteBox = document.getElementById('quote-box');
+        
+        // Знаходимо контейнер з кнопками
+        const container = document.querySelector('.button-container');
+
+        // Використовуємо делегування подій (один слухач на весь контейнер)
+        container.addEventListener('click', function(event) {
+            // Перевіряємо, чи клікнули саме по кнопці
+            if (event.target.classList.contains('author-btn')) {
+                // Отримуємо цитату з атрибуту data-quote натиснутої кнопки
+                const quoteText = event.target.getAttribute('data-quote');
+                
+                // Виводимо цитату у наш блок
+                quoteBox.textContent = `«${quoteText}»`;
+                
+                // Змінюємо колір рамки для красивого ефекту зміни автора
+                quoteBox.style.borderLeftColor = '#3498db';
+            }
+        });
+    </script>
+
+</body>
+</html>

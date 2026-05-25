@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота №5: Математичні функції й константи</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        h2:first-of-type {
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f9fbfd;
+        }
+        .number-col {
+            width: 8%;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        .descr-col {
+            width: 55%;
+        }
+        .res-col {
+            width: 37%;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #d35400;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #7f8c8d;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>КОНСТАНТИ</h2>
+    <table>
+        <thead>
+            <tr>
+                <th class="number-col">№</th>
+                <th class="descr-col">Опис константи</th>
+                <th class="res-col">Значення (JS Math)</th>
+            </tr>
+        </thead>
+        <tbody id="constants-table">
+            </tbody>
+    </table>
+
+    <h2>ФУНКЦІЇ (Варіант 11)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th class="number-col">№</th>
+                <th class="descr-col">Опис математичної функції</th>
+                <th class="res-col">Результат y = </th>
+            </tr>
+        </thead>
+        <tbody id="functions-table">
+            </tbody>
+    </table>
+
+    <h2>ГЕНЕРАТОР ВИПАДКОВИХ ЧИСЕЛ</h2>
+    <table>
+        <thead>
+            <tr>
+                <th class="number-col">№</th>
+                <th class="descr-col">Опис операції</th>
+                <th class="res-col">Результат y = </th>
+            </tr>
+        </thead>
+        <tbody id="random-table">
+            </tbody>
+    </table>
+
+    <footer>
+        «Веб-технології», О.О.Павлова, 2020 р., Практична робота №5
+    </footer>
+</div>
+
+<script>
+    // --- 1. Виведення констант ---
+    const constantsData = [
+        { descr: "Значення константи е", val: Math.E },
+        { descr: "Значення константи π", val: Math.PI },
+        { descr: "Десятковий логарифм постійної Ейлера (е)", val: Math.LN10E || Math.log10(Math.E) },
+        { descr: "Двійковий логарифм постійної Ейлера (е)", val: Math.LN2E || Math.log2(Math.E) },
+        { descr: "Натуральний логарифм числа 10", val: Math.LN10 },
+        { descr: "Натуральний логарифм числа 2", val: Math.LN2 },
+        { descr: "Корінь квадратний із двох", val: Math.SQRT2 },
+        { descr: "Корінь квадратний з однієї другої", val: Math.SQRT1_2 }
+    ];
+
+    let constantsHTML = "";
+    constantsData.forEach((item, index) => {
+        constantsHTML += `
+            <tr>
+                <td class="number-col">${index + 1}</td>
+                <td class="descr-col">${item.descr}</td>
+                <td class="res-col">${item.val}</td>
+            </tr>`;
+    });
+    document.getElementById("constants-table").innerHTML = constantsHTML;
+
+
+    // --- 2. Виведення функцій для варіанту 11 (№ 11-15) ---
+    // Переводимо 45 градусів у радіани для коректного обчислення тангенсу
+    const rad45 = 45 * Math.PI / 180; 
+
+    const functionsData = [
+        { num: 11, descr: "Тангенс 45 градусів (π /4 радіан)", val: Math.tan(rad45) },
+        { num: 12, descr: "Результат обчислення арктангенса одиниці", val: Math.atan(1) },
+        { num: 13, descr: "Результат зведення е в степінь 2", val: Math.exp(2) },
+        { num: 14, descr: "Натуральний логарифм від e²", val: Math.log(Math.exp(2)) },
+        { num: 15, descr: "Результат обчислення десяткового логарифма від числа 100", val: Math.log10(100) }
+    ];
+
+    let functionsHTML = "";
+    functionsData.forEach((item) => {
+        functionsHTML += `
+            <tr>
+                <td class="number-col">${item.num}</td>
+                <td class="descr-col">${item.descr}</td>
+                <td class="res-col">${item.val}</td>
+            </tr>`;
+    });
+    document.getElementById("functions-table").innerHTML = functionsHTML;
+
+
+    // --- 3. Генератор випадкових чисел ---
+    const randomHTML = `
+        <tr>
+            <td class="number-col">1</td>
+            <td class="descr-col">Формування випадкових чисел в інтервалі [0;1]</td>
+            <td class="res-col">${Math.random()}</td>
+        </tr>`;
+    document.getElementById("random-table").innerHTML = randomHTML;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота №10: Кольори фону (Варіант 11)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Початковий нейтральний колір фону */
+            background-color: #ffffff; 
+            transition: background-color 0.5s ease; /* Плавна зміна кольору */
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Стилізація випадаючого списку */
+        select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: 2px solid #3498db;
+            border-radius: 6px;
+            background-color: white;
+            cursor: pointer;
+            outline: none;
+            width: 200px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            border-color: #2980b9;
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Сценарій «Кольори фону»</h2>
+    
+    <label for="colorSelect">Оберіть колір фону сторінки:</label>
+    
+    <select id="colorSelect">
+        <option value="#ffffff">-- Виберіть колір --</option>
+        <option value="gray">Сірий</option>
+        <option value="lightblue">Голубий</option>
+        <option value="green">Зелений</option>
+    </select>
+
+</div>
+
+<script>
+    // Знаходимо елемент списку за його ID
+    const colorSelect = document.getElementById('colorSelect');
+
+    // Додаємо слухач події 'change', яка спрацьовує при виборі нового елемента списку
+    colorSelect.addEventListener('change', function() {
+        // Отримуємо значення (value) вибраного тегу <option>
+        const selectedColor = this.value;
+        
+        // Змінюємо колір фону усього документа (body)
+        document.body.style.backgroundColor = selectedColor;
+    });
+</script>
+
+</body>
+</html>

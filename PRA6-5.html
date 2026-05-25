@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота №10: Обчислення суми двох чисел</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f2f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calc-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        /* Стиль для поля з результатом, робимо його сірим */
+        .form-group input[readonly] {
+            background-color: #f8f9fa;
+            color: #27ae60;
+            font-weight: bold;
+            border-color: #2ecc71;
+        }
+
+        .calc-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .calc-btn:hover {
+            background-color: #2980b9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calc-card">
+    <h2>Програма обчислення суми</h2>
+    
+    <form id="calcForm">
+        <div class="form-group">
+            <label for="num1">Введіть перше число:</label>
+            <input type="number" id="num1" step="any" >
+        </div>
+
+        <div class="form-group">
+            <label for="num2">Введіть друге число:</label>
+            <input type="number" id="num2" step="any" >
+        </div>
+
+        <div class="form-group">
+            <label for="result">Результат суми:</label>
+            <input type="text" id="result" readonly >
+        </div>
+
+        <button type="button" class="calc-btn" onclick="calculateSum()">Обчислити суму</button>
+    </form>
+
+</div>
+
+<script>
+    function calculateSum() {
+        // 1. Зчитуємо текстові значення з полів введення
+        const val1 = document.getElementById('num1').value;
+        const val2 = document.getElementById('num2').value;
+
+        // Перевіряємо, чи користувач заповнив обидва поля
+        if (val1 === "" || val2 === "") {
+            alert("Будь ласка, заповніть обидва поля для введення чисел!");
+            return;
+        }
+
+        // 2. Перетворюємо рядки у числа типу Float (щоб підтримувати дробові значення)
+        const number1 = parseFloat(val1);
+        const number2 = parseFloat(val2);
+
+        // 3. Обчислюємо суму
+        const sum = number1 + number2;
+
+        // Позбавляємося можливих математичних артефактів округлення в JS (наприклад, 0.1 + 0.2 = 0.30000000004)
+        const fixedSum = Math.round(sum * 100000) / 100000;
+
+        // 4. Виводимо результат в окреме поле форми
+        document.getElementById('result').value = fixedSum;
+
+        // 5. Дублюємо виведення результату у спливаючому діалоговому вікні alert
+        alert(`Результат обчислення:\nСума чисел ${number1} та ${number2} дорівнює ${fixedSum}`);
+    }
+</script>
+
+</body>
+</html>

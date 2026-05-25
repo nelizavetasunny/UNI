@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Самостійне завдання №4 (Варіант 11)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            padding: 30px;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .formula {
+            background-color: #eef2f7;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Практична робота №5. Завдання 4</h2>
+    <h3>Розгалужений обчислювальний процес (Варіант 11)</h3>
+    
+    <div class="formula">
+        <strong>Функція U(x) для обчислення:</strong><br>
+        • Якщо x &le; -3 : U = sin(x) + tg(x)<br>
+        • Якщо -3 &lt; x &le; 4 : U = 2<br>
+        • Якщо x &gt; 4 : U = &radic;(x³) - cos(x)
+    </div>
+
+    <div id="output-area"></div>
+</div>
+
+<script>
+    // 1. Ввід даних користувачем за допомогою prompt()
+    let startX = parseFloat(prompt("Введіть початкове значення x :", "-6"));
+    let endX = parseFloat(prompt("Введіть кінцеве значення x :", "6"));
+    let step = parseFloat(prompt("Введіть крок зміни x :", "2"));
+
+    const outputArea = document.getElementById("output-area");
+
+    // Перевірка на коректність введених даних
+    if (isNaN(startX) || isNaN(endX) || isNaN(step) || step <= 0 || startX > endX) {
+        outputArea.innerHTML = "<p class='error'>Помилка введення даних! Перевірте правильність меж та кроку.</p>";
+    } else {
+        // Починаємо формувати таблицю результатів
+        let tableHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Крок</th>
+                        <th>Аргумент (x)</th>
+                        <th>Результат (U)</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        let counter = 1;
+        
+        // 2. Цикл обчислення функції з урахуванням кроку
+        // Додаємо крихітне значення (step / 10) для уникнення проблем із точністю дробових чисел у JS
+        for (let x = startX; x <= endX + (step / 10); x += step) {
+            
+            // Округляємо x до 1-2 знаків, щоб позбутися артефактів типу -1.99999999999998
+            let currentX = Math.round(x * 100) / 100;
+            let u;
+
+            // 3. Розгалуження (умови варіанту 11)
+            if (currentX <= -3) {
+                u = Math.sin(currentX) + Math.tan(currentX);
+            } 
+            else if (currentX > -3 && currentX <= 4) {
+                u = 2;
+            } 
+            else { // currentX > 4
+                // Перевірка, щоб під коренем не було від'ємного числа (хоча при х > 4 це неможливо, але для надійності)
+                let cube = Math.pow(currentX, 3);
+                if (cube >= 0) {
+                    u = Math.sqrt(cube) - Math.cos(currentX);
+                } else {
+                    u = NaN;
+                }
+            }
+
+            // Форматуємо результат: якщо це число, лишаємо 4 знаки після коми
+            let displayU = isNaN(u) ? "Не існує (NaN)" : u.toFixed(4);
+            if (u === 2) displayU = "2"; // Для естетики у другому проміжку
+
+            // Додаємо рядок до таблиці
+            tableHTML += `
+                <tr>
+                    <td>${counter}</td>
+                    <td>${currentX}</td>
+                    <td><strong>${displayU}</strong></td>
+                </tr>
+            `;
+            counter++;
+        }
+
+        tableHTML += `
+                </tbody>
+            </table>
+        `;
+
+        // Виводимо таблицю на сторінку
+        outputArea.innerHTML = tableHTML;
+    }
+</script>
+
+</body>
+</html>

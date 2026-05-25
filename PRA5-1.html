@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Друк візитних карток 12х3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Стилі для сітки/таблиці візитівок */
+        .card-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 стовпчики */
+            gap: 10px; /* Відступи між візитівками */
+            background-color: white;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Стилі для окремої візитівки */
+        .business-card {
+            width: 90mm;  /* Стандартний розмір візитівки */
+            height: 50mm;
+            border: 1px dashed #ccc; /* Пунктирна лінія для вирізання */
+            padding: 15px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #fff;
+        }
+
+        .card-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 5px;
+        }
+
+        .card-profession {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .card-phone {
+            font-size: 13px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        /* Стилі для друку (ховаємо фони, робимо лінії чіткими) */
+        @media print {
+            body {
+                background: none;
+                margin: 0;
+            }
+            .card-table {
+                box-shadow: none;
+                padding: 0;
+            }
+            .business-card {
+                border: 1px dotted #000; /* Чорні крапки для зручного розрізання */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="table-container"></div>
+
+    <script>
+        // 1. Запитуємо дані у користувача
+        let userName = prompt("Введіть ваше ім'я та прізвище:", "Іван Іванов");
+        let userProfession = prompt("Введіть вашу професію/посаду:", "Веб-розробник");
+        let userPhone = prompt("Введіть ваш номер телефону:", "+380 (99) 123-45-67");
+
+        // Перевірка на випадок, якщо користувач натиснув "Скасувати"
+        if (!userName) userName = "Ваше Ім'я";
+        if (!userProfession) userProfession = "Ваша Професія";
+        if (!userPhone) userPhone = "Ваш Телефон";
+
+        // 2. Функція для створення HTML-коду однієї візитівки
+        function createCardHTML(name, profession, phone) {
+            return `
+                <div class="business-card">
+                    <div class="card-name">${name}</div>
+                    <div class="card-profession">${profession}</div>
+                    <div class="card-phone">Тел: ${phone}</div>
+                </div>
+            `;
+        }
+
+        // 3. Формуємо сітку 12 рядків на 3 стовпчики (всього 36 карток)
+        const rows = 12;
+        const cols = 3;
+        const totalCards = rows * cols;
+
+        let tableContent = '<div class="card-table">';
+
+        for (let i = 0; i < totalCards; i++) {
+            tableContent += createCardHTML(userName, userProfession, userPhone);
+        }
+
+        tableContent += '</div>';
+
+        // 4. Виводимо згенеровану таблицю на сторінку
+        document.getElementById('table-container').innerHTML = tableContent;
+    </script>
+
+</body>
+</html>
